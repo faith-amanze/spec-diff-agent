@@ -1,4 +1,4 @@
-import json
+﻿import json
 import os
 import time
 from pathlib import Path
@@ -30,7 +30,7 @@ def load_rules(rules_path: Path = DEFAULT_RULES_PATH) -> str:
     return rules_path.read_text(encoding="utf-8")
 
 
-def review_diff(diff_text: str, spec_text: str = "", model: str = "gemini-2.5-flash") -> ReviewResult:
+def review_diff(diff_text: str, spec_text: str = "", model: str = "gemini-3.5-flash-lite") -> ReviewResult:
     assert os.environ.get("GEMINI_API_KEY"), "Set GEMINI_API_KEY in .env first"
     client = genai.Client()
     rules_text = load_rules()
